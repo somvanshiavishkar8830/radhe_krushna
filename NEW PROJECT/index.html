@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Animated Login Form</title>
+  <link rel="stylesheet" href="./login page/style.css">
+</head>
+
+<body>
+<div class="wrapper">
+  <div class="login-box">
+    <form onsubmit="return loginUser()">
+      <h2>Login</h2>
+
+      <div class="input-box">
+        <span class="icon">
+          <ion-icon name="mail"></ion-icon>
+        </span>
+        <input type="text" id="username" required>
+        <label>Enter Your User Name</label>
+      </div>
+
+      <div class="input-box">
+        <span class="icon">
+          <ion-icon name="lock-closed"></ion-icon>
+        </span>
+        <input type="password" id="password" required>
+        <label>Password</label>
+      </div>
+
+      <div class="remember-forgot">
+        <label><input type="checkbox"> Remember me</label>
+        <a href="./login page/forget password.html" target="_blank"> Forgot Password?</a>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <div class="register-link">
+        <p>"Hello everyone, your data is already available on the server <a href="./register.html"></a></p>
+        <br> 
+         <p>"Hello How To get User Id And Password <br> <a href="./login page/id.pass.html">User ID And Password(Click here)</a></p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script>
+function loginUser() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+//     if (user === "avishkar" && pass === "123@") {
+//         alert("Login Successful! In MY World ");
+//         window.location.href = "../index.html"; 
+//         return false;
+//     } else {
+//         alert("Incorrect Username or Password");
+//         return false;
+//     }
+// }
+
+  // Multiple valid users (you can add more)
+    const validUsers = [
+        { username: "avishkar", password: "123@" },
+        { username: "omkar", password: "omii@123" },
+        { username: "avishkar", password: "akanksha" },
+        { username: "sanket", password: "321@" }
+    ];
+
+    // Check login
+    const isValid = validUsers.some(account => 
+        account.username === user && account.password === pass
+    );
+
+    if (isValid) {
+        alert("Login Successful! Welcome.. in My World!");
+        window.location.href = "../index.html";  
+        return false;
+    } else {
+        alert("Incorrect Username or Password Dear User ");
+        return false;
+    }
+}
+</script>
+
+</body>
+</html>
